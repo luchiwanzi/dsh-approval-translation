@@ -1,0 +1,48 @@
+{
+  "name": "@local/dsh-approval-translation",
+  "description": "Translate approval reasons on demand in approval cards.",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luchiwanzi/dsh-approval-translation.git"
+  },
+  "homepage": "https://github.com/luchiwanzi/dsh-approval-translation#readme",
+  "bugs": {
+    "url": "https://github.com/luchiwanzi/dsh-approval-translation/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "packages",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@local/dsh-approval-translation-card": "file:./packages/card",
+    "@local/dsh-approval-translation-ui": "file:./packages/translate-ui",
+    "zod": "4.6.6"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "icon": "./icon.svg"
+}

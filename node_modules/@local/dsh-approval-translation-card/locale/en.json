@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Approval card with reason translation",
+    "description": "Replaces the shipped approval card UI and adds an on-demand translation entry while preserving Allow, Reject, and their keyboard shortcuts."
+  }
+}

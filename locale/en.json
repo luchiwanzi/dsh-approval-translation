@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Approval reason translation",
+    "description": "Adds an on-demand Translate approval reason control to approval cards, reusing the official reasoning translation service, settings, and cache; enable that official component first. The approval reason is sent to the selected translation service when clicked, the original stays visible, and Allow or Reject outcomes are unchanged. This plugin replaces the shipped approval card UI while enabled."
+  }
+}

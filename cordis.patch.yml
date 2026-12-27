@@ -1,0 +1,11 @@
+# One installable bundle: replace the shipped approval card with the translation-aware
+# card, then add the approval-reason translation UI beside the official translator.
+- id: ui-approval
+  disabled: true
+
+- insert:
+    - id: approval-card-translation
+      name: '@local/dsh-approval-translation-card'
+
+    - id: approval-reason-translation-ui
+      name: '@local/dsh-approval-translation-ui'

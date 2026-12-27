@@ -1,0 +1,6 @@
+# Local-only caches and logs. The two @local components under node_modules
+# are intentional vendored runtime files and must stay tracked; see README.md.
+.pnpm-store/
+*.log
+.DS_Store
+Thumbs.db

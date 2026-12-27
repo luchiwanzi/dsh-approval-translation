@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="approval-reason-bubble" x1="8" y1="6" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#62B2FF" />
+      <stop offset="1" stop-color="#2E58D9" />
+    </linearGradient>
+  </defs>
+  <path d="M9.5 5.5H26.5A4.5 4.5 0 0 1 31 10V19.5A4.5 4.5 0 0 1 26.5 24H18.25L11.5 30V24H9.5A4.5 4.5 0 0 1 5 19.5V10A4.5 4.5 0 0 1 9.5 5.5Z" fill="url(#approval-reason-bubble)" />
+  <path d="M10.75 11.5H24.25M21 8.75L24.25 11.5L21 14.25" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M25.25 17.25H11.75M15 14.5L11.75 17.25L15 20" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

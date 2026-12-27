@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Approval reason translation UI",
+    "description": "Shows the approval-reason translation control inside approval cards; the official translator service performs the translation."
+  }
+}
