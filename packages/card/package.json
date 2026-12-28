@@ -1,7 +1,7 @@
 {
   "name": "dsh-approval-translation-card",
   "description": "Approval card with an on-demand approval-reason translation entry.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
