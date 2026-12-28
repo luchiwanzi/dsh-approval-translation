@@ -2,6 +2,8 @@
 
 [![npm](https://img.shields.io/npm/v/dsh-approval-translation?label=npm&color=blue)](https://www.npmjs.com/package/dsh-approval-translation) [![CI](https://github.com/luchiwanzi/dsh-approval-translation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/luchiwanzi/dsh-approval-translation/actions/workflows/ci.yml) ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6) ![最近一周](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.npmjs.org%2Fdownloads%2Fpoint%2Flast-week%2Fdsh-approval-translation&query=%24.downloads&label=%E6%9C%80%E8%BF%91%E4%B8%80%E5%91%A8&color=orange) ![总共下载](badges/total.svg) [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+**语言 / Language：** 简体中文 · [English](README.en.md)　｜　[Releases](https://github.com/luchiwanzi/dsh-approval-translation/releases) · [npm](https://www.npmjs.com/package/dsh-approval-translation) · [Issues](https://github.com/luchiwanzi/dsh-approval-translation/issues) · 如果它帮到了你，欢迎 [点个 Star ⭐](https://github.com/luchiwanzi/dsh-approval-translation)。
+
 在 DSH 的审批卡片上按需翻译审批理由。安装后在插件列表中显示为 **审批理由翻译**，它由一个可安装 bundle 和其中两个协作插件行组成：带翻译入口的审批卡片、审批理由翻译界面。本插件是非官方社区插件。
 
 在审批卡片标题下方点击 **翻译审批说明**，译文会显示在原文下方；原文始终保留。再次点击可收起译文并重新展开，命中原有缓存。翻译失败时会显示失败说明与 **重试**。该能力复用官方“思考过程机器翻译”的翻译服务、设置和缓存。
@@ -84,9 +86,3 @@
 5. 第三方插件不会在 DSH 中自动升级。用户需在插件页面移除旧版本，再输入 `dsh-approval-translation` 重新安装新版本。
 
 一次性配置：在本仓库的 `Settings → Secrets and variables → Actions` 中添加名为 `NPM_TOKEN` 的 repository secret，值是 npm 的 granular access token（对本包有写权限，并启用 **Bypass 2FA**）。GitHub Actions secrets 按仓库隔离，其他仓库（如 `dsh-tunnel`）里的 `NPM_TOKEN` 不能直接复用；需要把该 token 值添加（或重新生成后添加）到本仓库。若 `NPM_TOKEN` 缺失或失效，工作流会失败且不会发布。工作流不运行 `npm install`，因为两个随包组件以已编译形式提交在 `node_modules/` 中。
-
-## English summary
-
-Approval reason translation is one installable DSH bundle that replaces the shipped approval card with a translation-aware card and adds an approval-reason translation UI. Install it by entering `dsh-approval-translation` in the DSH Add plugin dialog with the official npm registry selected, or install the repository directory locally. Click **Translate approval reason** on an approval card to translate the reason on demand while the original stays visible. It reuses the official reasoning translation service, settings, and cache, so the official translation component must be enabled; when it is off, the translation entry is not shown. The reason is sent only after the click, to the service selected in the official settings; the plugin does not change the approval outcome or the model's conversation context. On DSH 0.4.0-rc.1 it translates the displayed reason because core tool, Auto-review, and sandbox packages are not modified. Disable or remove the top-level bundle, not either contained component row. The two internal components are bundled in the npm package and are not published separately. English and Chinese metadata are included; other UI locales fall back to English.
-
-Release notes are published on GitHub Releases and match the versions on npm. Report bugs through Issues and use Discussions for questions and ideas. All changes to `main`, including from maintainers, must go through a pull request; only the repository owner can merge.
