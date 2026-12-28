@@ -8,7 +8,7 @@ Translate approval reasons on demand in DSH approval cards. After installation, 
 
 Click **Translate approval reason** below the approval card title to display the translation beneath the original; the original always stays visible. Click again to collapse the translation and expand it later while using the existing cache entry. If translation fails, the card shows an error explanation and **Retry**. This capability reuses the official **reasoning translation** service, settings, and cache.
 
-**Quick links:** [Features](#features) · [Install](#install) · [Use](#use) · [Data and behavior boundaries](#data-and-behavior-boundaries) · [Release notes](https://github.com/luchiwanzi/dsh-approval-translation/releases) · [Community and feedback](#community-and-feedback)
+**Quick links:** [Features](#features) · [Install](#install) · [DSH version compatibility](#dsh-version-compatibility) · [Use](#use) · [Data and behavior boundaries](#data-and-behavior-boundaries) · [Release notes](https://github.com/luchiwanzi/dsh-approval-translation/releases) · [Community and feedback](#community-and-feedback)
 
 ## Features
 
@@ -26,10 +26,23 @@ Click **Translate approval reason** below the approval card title to display the
 
 ## Requirements
 
-- DeepSeek Harness 0.4.0-rc.1. `engines.dsh` in `package.json` is `^0.4.0-rc.1`; other DSH versions have not been tested.
+- DeepSeek Harness 0.3.x / 0.4.x. `engines.dsh` in `package.json` is `^0.3.0-alpha.1 || ^0.4.0-alpha.1`; see [DSH version compatibility](#dsh-version-compatibility) for the verified versions.
 - The official **reasoning translation** component is enabled and running (`@deepseek-ai/dsh-experimental-cot-translation-bundle`; its `translator` and `cot-translation` rows show as running).
 
 This plugin does not register another translation service or Typert definitions. It only replaces the approval card UI and adds an approval-reason translation entry. If the official translation component is disabled, the translation entry on approval cards is temporarily hidden (the child slot falls back to empty) instead of showing a clickable entry that would always fail. Enable the official component first. Translation service and target language are configured in the official **reasoning translation** settings.
+
+### DSH version compatibility
+
+Checked and verified on a real installation on 2026-12-28. The plugin injects the official translation UI with `ctx.inject([remoteKey, ...])` and chooses the Remote service key from `window.__DSH_BOOT__.release.version`: DSH 0.3.x uses the dot format, and 0.4.x uses the colon format. If the Host does not publish a version, it falls back to probing the available service names with `ctx.get`.
+
+| DSH version | Remote service key format | Injection key selected by the plugin | Verified on a real installation |
+|---|---|---|---|
+| 0.3.0-alpha.1 | `remote.${namespace}` (dot) | `remote.cotTranslation` | Passed |
+| 0.3.0-rc.1 – rc.5 | `remote.${namespace}` (dot) | `remote.cotTranslation` | Passed |
+| 0.4.0-alpha.1 – alpha.3 | `remote:${namespace}` (colon) | `remote:cotTranslation` | Passed |
+| 0.4.0-rc.1 | `remote:${namespace}` (colon) | `remote:cotTranslation` | Passed |
+
+Verification: each version was installed in an isolated real DSH Web instance. A tool approval that requested a privilege escalation was triggered from the page, and the test confirmed that the translation control appeared, clicking it sent a translation request, a failure offered Retry, a successful result could be collapsed and reopened without another request, and the Allow and Reject buttons stayed available during translation. DSH 0.2.x is not supported.
 
 ## Use
 
@@ -41,7 +54,7 @@ This plugin does not register another translation service or Typert definitions.
 ## Data and behavior boundaries
 
 - A translation request is sent only after you click the translation button. Nothing is sent before the click, and nothing is translated automatically.
-- The content sent is the approval reason currently displayed on the approval card. This plugin does not modify the core tool, Auto-review, or sandbox packages in DSH 0.4.0-rc.1, so it does not use the Host optimization that sends only the original Auto-review reason or the sandbox justification.
+- The content sent is the approval reason currently displayed on the approval card. This plugin does not modify DSH's core tool, Auto-review, or sandbox packages, so it does not use the Host optimization that sends only the original Auto-review reason or the sandbox justification.
 - Text is sent to the service selected in the official translation settings: Bing, Google, or the selected model. Reasons may contain private paths or command details. When a model is selected, a cache miss creates a separate model request and incurs charges.
 - Translations are read-only, do not enter the main conversation's model context, and do not change Allow / Reject outcomes or approval audit events. Caching uses the official translator's `plugin:translator/*` records and writes to the current Session.
 - Known UI limitation: the privacy notice on the official 0.4.0-rc.1 translation settings page still covers only reasoning content. The privacy explanation for the new translation button is currently provided through a native `title` tooltip, which is readable with a mouse hover but cannot be reliably accessed on touch screens or in some keyboard and screen-reader scenarios. Read the data-sending explanation above before first use; this plugin does not rewrite the official settings page.

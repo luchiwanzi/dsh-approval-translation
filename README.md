@@ -8,7 +8,7 @@
 
 在审批卡片标题下方点击 **翻译审批说明**，译文会显示在原文下方；原文始终保留。再次点击可收起译文并重新展开，命中原有缓存。翻译失败时会显示失败说明与 **重试**。该能力复用官方“思考过程机器翻译”的翻译服务、设置和缓存。
 
-**快速导航**：[主要特性](#主要特性) · [安装](#安装) · [使用](#使用) · [数据与行为边界](#数据与行为边界) · [发布说明](https://github.com/luchiwanzi/dsh-approval-translation/releases) · [社区与反馈](#社区与反馈)
+**快速导航**：[主要特性](#主要特性) · [安装](#安装) · [DSH 版本兼容性](#dsh-版本兼容性) · [使用](#使用) · [数据与行为边界](#数据与行为边界) · [发布说明](https://github.com/luchiwanzi/dsh-approval-translation/releases) · [社区与反馈](#社区与反馈)
 
 ## 主要特性
 
@@ -26,10 +26,23 @@
 
 ## 前置条件
 
-- DeepSeek Harness 0.4.0-rc.1。`package.json` 的 `engines.dsh` 为 `^0.4.0-rc.1`；其他 DSH 版本未实测。
+- DeepSeek Harness 0.3.x / 0.4.x。`package.json` 的 `engines.dsh` 为 `^0.3.0-alpha.1 || ^0.4.0-alpha.1`；已实测的版本见 [DSH 版本兼容性](#dsh-版本兼容性)。
 - 官方 **思考过程机器翻译** 组件已启用并正常运行（`@deepseek-ai/dsh-experimental-cot-translation-bundle`；其中 `translator` 和 `cot-translation` 两行显示“运行中”）。
 
 本插件不重复注册翻译服务或 Typert 定义；它只替换审批卡片界面，并增加审批理由翻译入口。如果官方翻译组件被停用，审批卡片上的翻译入口会暂时不显示（子 Slot 回退为空），不会出现一个可点击但必定报错的入口；请先启用它。翻译服务与目标语言在官方 **思考过程机器翻译** 的设置中调整。
+
+### DSH 版本兼容性
+
+本页于 2026-12-28 核对并实机验证。插件通过 `ctx.inject([remoteKey, ...])` 注入官方翻译 UI，并根据 `window.__DSH_BOOT__.release.version` 选择 Remote 服务键：0.3.x 使用点号，0.4.x 使用冒号。宿主未提供版本时，回退到 `ctx.get` 探测当前可用的服务名。
+
+| DSH 版本 | Remote 服务键格式 | 插件选择的注入键 | 实机验证 |
+|---|---|---|---|
+| 0.3.0-alpha.1 | `remote.${namespace}`（点号） | `remote.cotTranslation` | 通过 |
+| 0.3.0-rc.1 ～ rc.5 | `remote.${namespace}`（点号） | `remote.cotTranslation` | 通过 |
+| 0.4.0-alpha.1 ～ alpha.3 | `remote:${namespace}`（冒号） | `remote:cotTranslation` | 通过 |
+| 0.4.0-rc.1 | `remote:${namespace}`（冒号） | `remote:cotTranslation` | 通过 |
+
+验证方式：每个版本均安装在隔离的真实 DSH Web 实例中，从页面发起需要升权的工具审批，并确认翻译入口出现、点击后发送翻译请求、失败时显示重试、成功后支持收起与重新展开且重新展开不新增请求，批准与拒绝按钮在翻译期间保持可用。0.2.x 不支持。
 
 ## 使用
 
@@ -41,7 +54,7 @@
 ## 数据与行为边界
 
 - 只有点击翻译按钮后才发送翻译请求；点击前不发起请求，也不自动翻译。
-- 发送的内容是审批卡片当前展示的审批理由。本插件没有修改 DSH 0.4.0-rc.1 的核心工具、Auto-review 或沙箱包，因此不会走“只发送 Auto-review 原始理由或沙箱 justification”的 Host 优化。
+- 发送的内容是审批卡片当前展示的审批理由。本插件没有修改 DSH 的核心工具、Auto-review 或沙箱包，因此不会走“只发送 Auto-review 原始理由或沙箱 justification”的 Host 优化。
 - 文本会发送给官方翻译设置中选择的服务：Bing、Google 或选定模型。理由可能包含私有路径或命令细节；选择模型时，未命中缓存的翻译会产生独立的模型请求与费用。
 - 译文只读展示，不进入主对话的模型上下文，也不改变允许 / 拒绝的结果或审批审计事件。缓存沿用官方 translator 的 `plugin:translator/*` 记录并写入当前 Session。
 - 已知界面限制：官方 0.4.0-rc.1 的翻译设置页隐私文案仍只针对思考内容；新增翻译按钮的隐私说明目前放在原生 `title` 提示中，鼠标悬停可读，但触屏及部分键盘 / 读屏场景无法稳定获取。首次使用前请先阅读上面的数据发送说明；本插件未改写官方设置页。
