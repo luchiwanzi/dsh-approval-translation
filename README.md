@@ -1,9 +1,6 @@
 # 审批理由翻译
 
-[![npm](https://img.shields.io/npm/v/dsh-approval-translation)](https://www.npmjs.com/package/dsh-approval-translation)
-[![GitHub Release](https://img.shields.io/github/v/release/luchiwanzi/dsh-approval-translation)](https://github.com/luchiwanzi/dsh-approval-translation/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![DSH 0.4.0-rc.1](https://img.shields.io/badge/DSH-0.4.0--rc.1-blue)
+[![npm](https://img.shields.io/npm/v/dsh-approval-translation?label=npm&color=blue)](https://www.npmjs.com/package/dsh-approval-translation) [![CI](https://github.com/luchiwanzi/dsh-approval-translation/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/luchiwanzi/dsh-approval-translation/actions/workflows/ci.yml) ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0078D6) ![最近一周](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.npmjs.org%2Fdownloads%2Fpoint%2Flast-week%2Fdsh-approval-translation&query=%24.downloads&label=%E6%9C%80%E8%BF%91%E4%B8%80%E5%91%A8&color=orange) ![总共下载](badges/total.svg) [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 在 DSH 的审批卡片上按需翻译审批理由。安装后在插件列表中显示为 **审批理由翻译**，它由一个可安装 bundle 和其中两个协作插件行组成：带翻译入口的审批卡片、审批理由翻译界面。本插件是非官方社区插件。
 
