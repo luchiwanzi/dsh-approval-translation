@@ -8,7 +8,7 @@
 
 在审批卡片标题下方点击 **翻译审批说明**，译文会显示在原文下方；原文始终保留。再次点击可收起译文并重新展开，命中原有缓存。翻译失败时会显示失败说明与 **重试**。该能力复用官方“思考过程机器翻译”的翻译服务、设置和缓存。
 
-**快速导航**：[主要特性](#主要特性) · [安装](#安装) · [使用](#使用) · [数据与行为边界](#数据与行为边界) · [发布说明](https://github.com/luchiwanzi/dsh-approval-translation/releases) · [社区与反馈](#社区与反馈)
+**快速导航**：[主要特性](#主要特性) · [安装](#安装) · [DSH 版本兼容性](#dsh-版本兼容性) · [使用](#使用) · [数据与行为边界](#数据与行为边界) · [发布说明](https://github.com/luchiwanzi/dsh-approval-translation/releases) · [社区与反馈](#社区与反馈)
 
 ## 主要特性
 
@@ -26,10 +26,24 @@
 
 ## 前置条件
 
-- DeepSeek Harness 0.4.0-rc.1。`package.json` 的 `engines.dsh` 为 `^0.4.0-rc.1`；其他 DSH 版本未实测。
+- DeepSeek Harness 0.4.0-rc.1。`package.json` 的 `engines.dsh` 为 `^0.4.0-rc.1`；其他 DSH 版本的兼容性见 [DSH 版本兼容性](#dsh-版本兼容性)。
 - 官方 **思考过程机器翻译** 组件已启用并正常运行（`@deepseek-ai/dsh-experimental-cot-translation-bundle`；其中 `translator` 和 `cot-translation` 两行显示“运行中”）。
 
 本插件不重复注册翻译服务或 Typert 定义；它只替换审批卡片界面，并增加审批理由翻译入口。如果官方翻译组件被停用，审批卡片上的翻译入口会暂时不显示（子 Slot 回退为空），不会出现一个可点击但必定报错的入口；请先启用它。翻译服务与目标语言在官方 **思考过程机器翻译** 的设置中调整。
+
+### DSH 版本兼容性
+
+本页于 2026-12-28 核对。插件通过 `ctx.inject(['remote:cotTranslation', ...])` 注入官方翻译 UI，Remote 服务键使用冒号格式（`remote:${namespace}`）。不同 DSH 版本的 Remote 服务键格式不同：
+
+| DSH 版本 | Remote 服务键格式 | 与插件注入键 `remote:cotTranslation` 的兼容性 |
+|---|---|---|
+| 0.2.2-rc.5 | `remote.${namespace}`（点号） | 不匹配，不兼容 |
+| 0.3.0-alpha.1 | `remote.${namespace}`（点号） | 不匹配，不兼容 |
+| 0.3.0-rc.1 ～ rc.5 | `remote.${namespace}`（点号） | 不匹配，不兼容 |
+| 0.4.0-alpha.1 ～ alpha.3 | `remote:${namespace}`（冒号） | 格式匹配，但 `engines.dsh: ^0.4.0-rc.1` 不接受 alpha，安装会被拦截 |
+| 0.4.0-rc.1（核对时 npm latest） | `remote:${namespace}`（冒号） | 匹配；当前声明支持并已实机验证的版本 |
+
+当前 `engines.dsh` 为 `^0.4.0-rc.1`；上表只将 **0.4.0-rc.1** 列为已支持并实机验证的版本，其余版本未逐一实机验证。
 
 ## 使用
 

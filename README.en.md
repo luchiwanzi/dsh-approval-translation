@@ -8,7 +8,7 @@ Translate approval reasons on demand in DSH approval cards. After installation, 
 
 Click **Translate approval reason** below the approval card title to display the translation beneath the original; the original always stays visible. Click again to collapse the translation and expand it later while using the existing cache entry. If translation fails, the card shows an error explanation and **Retry**. This capability reuses the official **reasoning translation** service, settings, and cache.
 
-**Quick links:** [Features](#features) · [Install](#install) · [Use](#use) · [Data and behavior boundaries](#data-and-behavior-boundaries) · [Release notes](https://github.com/luchiwanzi/dsh-approval-translation/releases) · [Community and feedback](#community-and-feedback)
+**Quick links:** [Features](#features) · [Install](#install) · [DSH version compatibility](#dsh-version-compatibility) · [Use](#use) · [Data and behavior boundaries](#data-and-behavior-boundaries) · [Release notes](https://github.com/luchiwanzi/dsh-approval-translation/releases) · [Community and feedback](#community-and-feedback)
 
 ## Features
 
@@ -26,10 +26,24 @@ Click **Translate approval reason** below the approval card title to display the
 
 ## Requirements
 
-- DeepSeek Harness 0.4.0-rc.1. `engines.dsh` in `package.json` is `^0.4.0-rc.1`; other DSH versions have not been tested.
+- DeepSeek Harness 0.4.0-rc.1. `engines.dsh` in `package.json` is `^0.4.0-rc.1`; see [DSH version compatibility](#dsh-version-compatibility) for other DSH versions.
 - The official **reasoning translation** component is enabled and running (`@deepseek-ai/dsh-experimental-cot-translation-bundle`; its `translator` and `cot-translation` rows show as running).
 
 This plugin does not register another translation service or Typert definitions. It only replaces the approval card UI and adds an approval-reason translation entry. If the official translation component is disabled, the translation entry on approval cards is temporarily hidden (the child slot falls back to empty) instead of showing a clickable entry that would always fail. Enable the official component first. Translation service and target language are configured in the official **reasoning translation** settings.
+
+### DSH version compatibility
+
+Checked on 2026-12-28. The plugin injects the official translation UI with `ctx.inject(['remote:cotTranslation', ...])`, so its Remote service key uses the colon format (`remote:${namespace}`). Remote service key formats differ across DSH versions:
+
+| DSH version | Remote service key format | Compatibility with the plugin's `remote:cotTranslation` injection key |
+|---|---|---|
+| 0.2.2-rc.5 | `remote.${namespace}` (dot) | Mismatch; incompatible |
+| 0.3.0-alpha.1 | `remote.${namespace}` (dot) | Mismatch; incompatible |
+| 0.3.0-rc.1 – rc.5 | `remote.${namespace}` (dot) | Mismatch; incompatible |
+| 0.4.0-alpha.1 – alpha.3 | `remote:${namespace}` (colon) | Format matches, but `engines.dsh: ^0.4.0-rc.1` excludes alpha releases, so installation is blocked |
+| 0.4.0-rc.1 (npm latest at the time of this check) | `remote:${namespace}` (colon) | Matches; the version declared supported and verified on a real installation |
+
+The current `engines.dsh` range is `^0.4.0-rc.1`. The table lists only **0.4.0-rc.1** as supported and verified on a real installation; the other versions have not each been tested.
 
 ## Use
 
