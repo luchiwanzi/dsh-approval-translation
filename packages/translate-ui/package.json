@@ -1,8 +1,7 @@
 {
-  "name": "@local/dsh-approval-translation-ui",
+  "name": "dsh-approval-translation-ui",
   "description": "Approval-reason translation control for approval cards.",
   "version": "1.0.0",
-  "private": true,
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
@@ -24,9 +23,6 @@
       ],
       "platform": "web"
     }
-  },
-  "dependencies": {
-    "zod": "4.6.6"
   },
   "engines": {
     "dsh": "^0.4.0-rc.1"

@@ -1,8 +1,14 @@
 # 审批理由翻译
 
-在 DSH 的审批卡片上按需翻译审批理由。安装后在插件列表中显示为 **审批理由翻译**，它由一个可安装 bundle 和其中两个协作插件行组成：带翻译入口的审批卡片、审批理由翻译界面。
+在 DSH 的审批卡片上按需翻译审批理由。安装后在插件列表中显示为 **审批理由翻译**，它由一个可安装 bundle 和其中两个协作插件行组成：带翻译入口的审批卡片、审批理由翻译界面。本插件是非官方社区插件。
 
 在审批卡片标题下方点击 **翻译审批说明**，译文会显示在原文下方；原文始终保留。再次点击可收起译文并重新展开，命中原有缓存。翻译失败时会显示失败说明与 **重试**。该能力复用官方“思考过程机器翻译”的翻译服务、设置和缓存。
+
+## 安装
+
+- **npm（推荐）**：在 DSH 的 **插件** 页面点击 **添加插件**，安装源选择 **npm 官方源**，输入 `dsh-approval-translation` 并点击安装。也可以在可使用 `plugin_manager` 的会话中安装该包名。
+- **本地目录**：从本仓库克隆，或下载仓库的 ZIP 并解压，把整个插件目录放到固定位置，然后在 DSH 插件管理器的本地安装入口选择该目录。安装无需构建步骤。
+- npm 包与本仓库都已包含两个编译好的内部组件（npm 包通过 `bundledDependencies` 内置），无需单独安装它们。
 
 ## 前置条件
 
@@ -26,21 +32,21 @@
 - 译文只读展示，不进入主对话的模型上下文，也不改变允许 / 拒绝的结果或审批审计事件。缓存沿用官方 translator 的 `plugin:translator/*` 记录并写入当前 Session。
 - 已知界面限制：官方 0.4.0-rc.1 的翻译设置页隐私文案仍只针对思考内容；新增翻译按钮的隐私说明目前放在原生 `title` 提示中，鼠标悬停可读，但触屏及部分键盘 / 读屏场景无法稳定获取。首次使用前请先阅读上面的数据发送说明；本插件未改写官方设置页。
 
-## 安装、停用与移除
+## 停用、更新与移除
 
-- 从本仓库克隆，或下载仓库的 ZIP 并解压（两者都包含编译产物与 `node_modules/@local/` 内部组件副本）。把整个插件目录放到固定位置，然后在 DSH 插件管理器的本地安装入口选择该目录。安装无需构建步骤，但目录应保持完整。
-- 不要把子包单独当作 bundle 安装，也不要用 npm pack 重新打包后只复制生成的 tarball（其中的内部子包不会随包安装）。本仓库提交的 `node_modules/@local/` 两个组件副本不是 npm 依赖缓存，而是 DSH 运行时解析插件行所需的随包文件。
-- 关闭或移除 **审批理由翻译** bundle 后，官方审批卡片界面恢复，官方翻译设置与思考翻译 UI 保留。请只操作顶层的 **审批理由翻译**（停用 / 移除）；插件详情中列出的两个包含组件行应保持启用，不要单独停用其中一个：单独关闭卡片行时官方卡片不会自动恢复，单独关闭翻译行时卡片上将没有翻译入口。`packages/` 与 `node_modules/@local/` 不是独立的 bundle，也不要单独移除。
+- 关闭或移除 **审批理由翻译** bundle 后，官方审批卡片界面恢复，官方翻译设置与思考翻译 UI 保留。请只操作顶层的 **审批理由翻译**（停用 / 移除）；插件详情中列出的两个包含组件行应保持启用，不要单独停用其中一个：单独关闭卡片行时官方卡片不会自动恢复，单独关闭翻译行时卡片上将没有翻译入口。
+- 非官方插件不会自动更新。发布新版本后，请在插件页面先移除旧版，再按上面的方式重新安装；本地目录版则更新目录后重新启用。
+- 不要在插件管理器里单独安装 `dsh-approval-translation-card` 或 `dsh-approval-translation-ui`：这两个内部组件没有单独发布，已内置在主 npm 包及本仓库中，也不是独立的 bundle。
 
 ## 包内容
 
 - `cordis.patch.yml`：唯一的 bundle 补丁；停用官方 `ui-approval` 行并插入两个协作行。
 - `packages/card/`：带 `conversation.approval.translate` 子 Slot 的审批卡片 UI 构建。
 - `packages/translate-ui/`：只注册审批理由翻译界面、复用官方 `cotTranslation` Remote 的 UI 构建。
-- `node_modules/@local/dsh-approval-translation-card/`、`node_modules/@local/dsh-approval-translation-ui/`：与上述 `packages/` 对应且内容相同的组件副本，供 DSH 从本 bundle 目录解析两个插件行。它们随本仓库版本化，是随包文件而非依赖缓存，也不是独立安装的 bundle。
+- `node_modules/dsh-approval-translation-card/`、`node_modules/dsh-approval-translation-ui/`：与上述 `packages/` 对应且内容相同的组件副本，供 DSH 从本 bundle 目录解析两个插件行。npm 包通过 `bundledDependencies` 携带它们；本仓库也将其作为随包文件版本化。
 - `locale/`：bundle 及行的英文、中文元数据；其他界面语言回退到英文。
 - `icon.svg`：本插件原创图标；来源与许可见 [NOTICE.md](NOTICE.md) 和 [LICENSE](LICENSE)。
 
 ## English summary
 
-Approval reason translation is one installable DSH bundle that replaces the shipped approval card with a translation-aware card and adds an approval-reason translation UI. Click **Translate approval reason** on an approval card to translate the reason on demand while the original stays visible. It reuses the official reasoning translation service, settings, and cache, so the official translation component must be enabled; when it is off, the translation entry is not shown. The reason is sent only after the click, to the service selected in the official settings; the plugin does not change the approval outcome or the model's conversation context. On DSH 0.4.0-rc.1 it translates the displayed reason because core tool, Auto-review, and sandbox packages are not modified. Disable or remove the top-level bundle, not either contained component row. English and Chinese metadata are included; other UI locales fall back to English.
+Approval reason translation is one installable DSH bundle that replaces the shipped approval card with a translation-aware card and adds an approval-reason translation UI. Install it by entering `dsh-approval-translation` in the DSH Add plugin dialog with the official npm registry selected, or install the repository directory locally. Click **Translate approval reason** on an approval card to translate the reason on demand while the original stays visible. It reuses the official reasoning translation service, settings, and cache, so the official translation component must be enabled; when it is off, the translation entry is not shown. The reason is sent only after the click, to the service selected in the official settings; the plugin does not change the approval outcome or the model's conversation context. On DSH 0.4.0-rc.1 it translates the displayed reason because core tool, Auto-review, and sandbox packages are not modified. Disable or remove the top-level bundle, not either contained component row. The two internal components are bundled in the npm package and are not published separately. English and Chinese metadata are included; other UI locales fall back to English.

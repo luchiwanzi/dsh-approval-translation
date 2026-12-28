@@ -5,7 +5,7 @@
 
 - insert:
     - id: approval-card-translation
-      name: '@local/dsh-approval-translation-card'
+      name: dsh-approval-translation-card
 
     - id: approval-reason-translation-ui
-      name: '@local/dsh-approval-translation-ui'
+      name: dsh-approval-translation-ui

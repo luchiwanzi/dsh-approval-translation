@@ -1,8 +1,7 @@
 {
-  "name": "@local/dsh-approval-translation-card",
+  "name": "dsh-approval-translation-card",
   "description": "Approval card with an on-demand approval-reason translation entry.",
   "version": "1.0.0",
-  "private": true,
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
