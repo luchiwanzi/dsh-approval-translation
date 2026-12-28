@@ -47,6 +47,18 @@
 - `locale/`：bundle 及行的英文、中文元数据；其他界面语言回退到英文。
 - `icon.svg`：本插件原创图标；来源与许可见 [NOTICE.md](NOTICE.md) 和 [LICENSE](LICENSE)。
 
+## 自动发布新版本（维护者）
+
+`.github/workflows/publish-npm.yml` 会在 `main` 上的 `package.json` 发生变化时运行，也可以在 GitHub Actions 页面手动运行。工作流会先校验仓库级 secret `NPM_TOKEN`、检查该版本是否已经存在于 npm，只有**新版本**才会执行 `npm publish --access public --tag latest`；已发布的版本会自动跳过。
+
+发布新版本的步骤：
+
+1. 更新根目录 `package.json` 的 `version`（例如 `1.0.0` → `1.0.1`），提交并推送到 `main`（或合并包含该修改的 PR）。
+2. 等待 GitHub Actions 的 **Publish npm** 工作流完成，并确认 npm 上出现该版本。
+3. 第三方插件不会在 DSH 中自动升级。用户需在插件页面移除旧版本，再输入 `dsh-approval-translation` 重新安装新版本。
+
+一次性配置：在本仓库的 `Settings → Secrets and variables → Actions` 中添加名为 `NPM_TOKEN` 的 repository secret，值是 npm 的 granular access token（对本包有写权限，并启用 **Bypass 2FA**）。GitHub Actions secrets 按仓库隔离，其他仓库（如 `dsh-tunnel`）里的 `NPM_TOKEN` 不能直接复用；需要把该 token 值添加（或重新生成后添加）到本仓库。若 `NPM_TOKEN` 缺失或失效，工作流会失败且不会发布。工作流不运行 `npm install`，因为两个随包组件以已编译形式提交在 `node_modules/` 中。
+
 ## English summary
 
 Approval reason translation is one installable DSH bundle that replaces the shipped approval card with a translation-aware card and adds an approval-reason translation UI. Install it by entering `dsh-approval-translation` in the DSH Add plugin dialog with the official npm registry selected, or install the repository directory locally. Click **Translate approval reason** on an approval card to translate the reason on demand while the original stays visible. It reuses the official reasoning translation service, settings, and cache, so the official translation component must be enabled; when it is off, the translation entry is not shown. The reason is sent only after the click, to the service selected in the official settings; the plugin does not change the approval outcome or the model's conversation context. On DSH 0.4.0-rc.1 it translates the displayed reason because core tool, Auto-review, and sandbox packages are not modified. Disable or remove the top-level bundle, not either contained component row. The two internal components are bundled in the npm package and are not published separately. English and Chinese metadata are included; other UI locales fall back to English.

@@ -1,0 +1,80 @@
+name: Publish npm
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - package.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to npm if the version is new
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Verify npm token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::Repository secret NPM_TOKEN is not configured for this repository."
+            exit 1
+          fi
+          npm whoami --registry=https://registry.npmjs.org/
+
+      - name: Verify bundled components exist
+        run: |
+          test -f node_modules/dsh-approval-translation-card/package.json
+          test -f node_modules/dsh-approval-translation-ui/package.json
+
+      - name: Read root package version
+        id: package
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Root package version: $VERSION"
+
+      - name: Check whether this version is already on npm
+        id: registry
+        env:
+          VERSION: ${{ steps.package.outputs.version }}
+        run: |
+          HTTP_STATUS="$(node -e "fetch('https://registry.npmjs.org/dsh-approval-translation/' + encodeURIComponent(process.env.VERSION) + '?t=' + Date.now(), { headers: { 'cache-control': 'no-cache' } }).then(r => console.log(r.status)).catch(e => { console.error(e); process.exit(1) })")"
+          echo "npm registry HTTP status: $HTTP_STATUS"
+          case "$HTTP_STATUS" in
+            200)
+              echo "published=true" >> "$GITHUB_OUTPUT"
+              echo "Version $VERSION is already published; skipping npm publish."
+              ;;
+            404)
+              echo "published=false" >> "$GITHUB_OUTPUT"
+              echo "Version $VERSION is new; it will be published."
+              ;;
+            *)
+              echo "::error::Unexpected npm registry HTTP status: $HTTP_STATUS"
+              exit 1
+              ;;
+          esac
+
+      - name: Publish to npm
+        if: steps.registry.outputs.published == 'false'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --tag latest --registry=https://registry.npmjs.org/
