@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Syntax, package metadata and tarball checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Check JavaScript syntax
+        run: |
+          for file in lib/index.js packages/card/lib/*.js packages/translate-ui/lib/*.js; do
+            node --check "$file"
+          done
+
+      - name: Verify versions and bundled component copies
+        run: |
+          diff -r packages/card node_modules/dsh-approval-translation-card
+          diff -r packages/translate-ui node_modules/dsh-approval-translation-ui
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'
+
+          const readJson = (path) => JSON.parse(fs.readFileSync(path, 'utf8'))
+          const root = readJson('package.json')
+          const card = readJson('packages/card/package.json')
+          const ui = readJson('packages/translate-ui/package.json')
+          const cardCopy = readJson('node_modules/dsh-approval-translation-card/package.json')
+          const uiCopy = readJson('node_modules/dsh-approval-translation-ui/package.json')
+          const packages = [root, card, ui, cardCopy, uiCopy]
+          if (new Set(packages.map((pkg) => pkg.version)).size !== 1) {
+            throw new Error(`Package versions are not aligned: ${packages.map((pkg) => pkg.version).join(', ')}`)
+          }
+          for (const pkg of [card, ui]) {
+            if (root.dependencies?.[pkg.name] !== pkg.version) {
+              throw new Error(`Root dependency pin for ${pkg.name} must equal ${pkg.version}`)
+            }
+            if (!root.bundledDependencies?.includes(pkg.name)) {
+              throw new Error(`${pkg.name} must be listed in bundledDependencies`)
+            }
+          }
+          console.log(`Versions aligned at ${root.version}; bundled components declared correctly.`)
+          NODE
+
+      - name: Verify npm package contents
+        run: |
+          npm pack --dry-run --json > "$RUNNER_TEMP/npm-pack.json"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'
+
+          const raw = JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/npm-pack.json`, 'utf8'))
+          const entries = Array.isArray(raw) ? raw : Object.values(raw)
+          const manifest = entries.find((entry) => entry && Array.isArray(entry.files))
+          if (!manifest) throw new Error('npm pack did not report a file manifest')
+          const files = new Set(manifest.files.map((file) => file.path))
+          const root = JSON.parse(fs.readFileSync('package.json', 'utf8'))
+          if (manifest.name !== root.name || manifest.version !== root.version) {
+            throw new Error(`npm pack produced ${manifest.name}@${manifest.version}; expected ${root.name}@${root.version}`)
+          }
+          for (const required of [
+            'package.json',
+            'cordis.patch.yml',
+            'node_modules/dsh-approval-translation-card/package.json',
+            'node_modules/dsh-approval-translation-card/lib/client.js',
+            'node_modules/dsh-approval-translation-ui/package.json',
+            'node_modules/dsh-approval-translation-ui/lib/client.js',
+          ]) {
+            if (!files.has(required)) throw new Error(`npm package is missing ${required}`)
+          }
+          for (const file of files) {
+            if (file.startsWith('.github/') || file.startsWith('badges/') || file === '.gitignore') {
+              throw new Error(`npm package must not contain ${file}`)
+            }
+          }
+          console.log(`npm pack verified: ${manifest.name}@${manifest.version}, ${files.size} files.`)
+          NODE
