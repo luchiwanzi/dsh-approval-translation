@@ -26,14 +26,14 @@
 
 ## 前置条件
 
-- DeepSeek Harness 0.3.x / 0.4.x。`package.json` 的 `engines.dsh` 为 `^0.3.0-alpha.1 || ^0.4.0-alpha.1`；已实测的版本见 [DSH 版本兼容性](#dsh-版本兼容性)。
+- DeepSeek Harness 0.3.x / 0.4.x。`package.json` 的 `engines.dsh` 为 `^0.3.0-alpha.1 || ^0.4.0-alpha.1 || ^0.4.1-alpha.1`；已实测的版本见 [DSH 版本兼容性](#dsh-版本兼容性)。
 - 官方 **思考过程机器翻译** 组件已启用并正常运行（`@deepseek-ai/dsh-experimental-cot-translation-bundle`；其中 `translator` 和 `cot-translation` 两行显示“运行中”）。
 
 本插件不重复注册翻译服务或 Typert 定义；它只替换审批卡片界面，并增加审批理由翻译入口。如果官方翻译组件被停用，审批卡片上的翻译入口会暂时不显示（子 Slot 回退为空），不会出现一个可点击但必定报错的入口；请先启用它。翻译服务与目标语言在官方 **思考过程机器翻译** 的设置中调整。
 
 ### DSH 版本兼容性
 
-本页于 2026-12-28 核对并实机验证。插件通过 `ctx.inject([remoteKey, ...])` 注入官方翻译 UI，并根据 `window.__DSH_BOOT__.release.version` 选择 Remote 服务键：0.3.x 使用点号，0.4.x 使用冒号。宿主未提供版本时，回退到 `ctx.get` 探测当前可用的服务名。
+本页于 2026-12-31 核对并实机验证。插件通过 `ctx.inject([remoteKey, ...])` 注入官方翻译 UI，并根据 `window.__DSH_BOOT__.release.version` 选择 Remote 服务键：0.3.x 使用点号，0.4.x 使用冒号。宿主未提供版本时，回退到 `ctx.get` 探测当前可用的服务名。
 
 | DSH 版本 | Remote 服务键格式 | 插件选择的注入键 | 实机验证 |
 |---|---|---|---|
@@ -41,6 +41,7 @@
 | 0.3.0-rc.1 ～ rc.5 | `remote.${namespace}`（点号） | `remote.cotTranslation` | 通过 |
 | 0.4.0-alpha.1 ～ alpha.3 | `remote:${namespace}`（冒号） | `remote:cotTranslation` | 通过 |
 | 0.4.0-rc.1 | `remote:${namespace}`（冒号） | `remote:cotTranslation` | 通过 |
+| 0.4.1-alpha.1 | `remote:${namespace}`（冒号） | `remote:cotTranslation` | 通过 |
 
 验证方式：每个版本均安装在隔离的真实 DSH Web 实例中，从页面发起需要升权的工具审批，并确认翻译入口出现、点击后发送翻译请求、失败时显示重试、成功后支持收起与重新展开且重新展开不新增请求，批准与拒绝按钮在翻译期间保持可用。0.2.x 不支持。
 

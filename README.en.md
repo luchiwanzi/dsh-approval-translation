@@ -26,14 +26,14 @@ Click **Translate approval reason** below the approval card title to display the
 
 ## Requirements
 
-- DeepSeek Harness 0.3.x / 0.4.x. `engines.dsh` in `package.json` is `^0.3.0-alpha.1 || ^0.4.0-alpha.1`; see [DSH version compatibility](#dsh-version-compatibility) for the verified versions.
+- DeepSeek Harness 0.3.x / 0.4.x. `engines.dsh` in `package.json` is `^0.3.0-alpha.1 || ^0.4.0-alpha.1 || ^0.4.1-alpha.1`; see [DSH version compatibility](#dsh-version-compatibility) for the verified versions.
 - The official **reasoning translation** component is enabled and running (`@deepseek-ai/dsh-experimental-cot-translation-bundle`; its `translator` and `cot-translation` rows show as running).
 
 This plugin does not register another translation service or Typert definitions. It only replaces the approval card UI and adds an approval-reason translation entry. If the official translation component is disabled, the translation entry on approval cards is temporarily hidden (the child slot falls back to empty) instead of showing a clickable entry that would always fail. Enable the official component first. Translation service and target language are configured in the official **reasoning translation** settings.
 
 ### DSH version compatibility
 
-Checked and verified on a real installation on 2026-12-28. The plugin injects the official translation UI with `ctx.inject([remoteKey, ...])` and chooses the Remote service key from `window.__DSH_BOOT__.release.version`: DSH 0.3.x uses the dot format, and 0.4.x uses the colon format. If the Host does not publish a version, it falls back to probing the available service names with `ctx.get`.
+Checked and verified on a real installation on 2026-12-31. The plugin injects the official translation UI with `ctx.inject([remoteKey, ...])` and chooses the Remote service key from `window.__DSH_BOOT__.release.version`: DSH 0.3.x uses the dot format, and 0.4.x uses the colon format. If the Host does not publish a version, it falls back to probing the available service names with `ctx.get`.
 
 | DSH version | Remote service key format | Injection key selected by the plugin | Verified on a real installation |
 |---|---|---|---|
@@ -41,6 +41,7 @@ Checked and verified on a real installation on 2026-12-28. The plugin injects th
 | 0.3.0-rc.1 – rc.5 | `remote.${namespace}` (dot) | `remote.cotTranslation` | Passed |
 | 0.4.0-alpha.1 – alpha.3 | `remote:${namespace}` (colon) | `remote:cotTranslation` | Passed |
 | 0.4.0-rc.1 | `remote:${namespace}` (colon) | `remote:cotTranslation` | Passed |
+| 0.4.1-alpha.1 | `remote:${namespace}` (colon) | `remote:cotTranslation` | Passed |
 
 Verification: each version was installed in an isolated real DSH Web instance. A tool approval that requested a privilege escalation was triggered from the page, and the test confirmed that the translation control appeared, clicking it sent a translation request, a failure offered Retry, a successful result could be collapsed and reopened without another request, and the Allow and Reject buttons stayed available during translation. DSH 0.2.x is not supported.
 
