@@ -85,7 +85,7 @@ Verification: each version was installed in an isolated real DSH Web instance. A
 - **Bugs and feature requests**: Submit them to [Issues](https://github.com/luchiwanzi/dsh-approval-translation/issues). When reporting a bug, include the DSH version, plugin version, reproduction steps, expected result, and actual result when possible.
 - **Questions and ideas**: Welcome in [Discussions](https://github.com/luchiwanzi/dsh-approval-translation/discussions).
 - Before posting logs, screenshots, or examples, remove tokens, private keys, personal paths, approval reasons, and other sensitive information.
-- **Contributing**: External contributors can fork the repository and open a Pull Request; maintainers also make changes on separate branches and submit PRs. `main` is protected: nobody, including maintainers, can push directly, all changes must be merged through a PR, and only the repository owner can merge PRs. After a merge, a change to the root `package.json` version triggers automatic npm publishing.
+- **Contributing**: Read the [Contributing guide](CONTRIBUTING.en.md) ([简体中文](CONTRIBUTING.md)) first. External contributors can fork the repository and open a Pull Request; maintainers also make changes on separate branches and submit PRs. `main` is protected: nobody, including maintainers, can push directly, all changes must be merged through a PR, and only the repository owner can merge PRs. After a merge, a change to the root `package.json` version triggers automatic npm publishing.
 
 ## Publishing new versions (maintainers)
 

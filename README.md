@@ -85,7 +85,7 @@
 - **问题与功能建议**：请提交到 [Issues](https://github.com/luchiwanzi/dsh-approval-translation/issues)。反馈缺陷时请尽量附上 DSH 版本、插件版本、复现步骤、预期结果与实际结果。
 - **使用交流与想法**：欢迎在 [Discussions](https://github.com/luchiwanzi/dsh-approval-translation/discussions) 讨论。
 - 提交日志、截图或示例前，请移除 token、私钥、个人路径、审批理由等敏感信息。
-- **参与贡献**：外部贡献者可 fork 后发起 Pull Request；维护者也在独立分支修改后提交 PR。`main` 已启用分支保护，所有改动（包括维护者）不能直接推送，必须经 PR 合并，且只有仓库所有者可以合并 PR。合并后根 `package.json` 的版本变化会触发 npm 自动发布。
+- **参与贡献**：请先阅读 [贡献指南](CONTRIBUTING.md)（[English](CONTRIBUTING.en.md)）。外部贡献者可 fork 后发起 Pull Request；维护者也在独立分支修改后提交 PR。`main` 已启用分支保护，所有改动（包括维护者）不能直接推送，必须经 PR 合并，且只有仓库所有者可以合并 PR。合并后根 `package.json` 的版本变化会触发 npm 自动发布。
 
 ## 自动发布新版本（维护者）
 
