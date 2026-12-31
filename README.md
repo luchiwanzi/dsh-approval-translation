@@ -108,6 +108,13 @@ README 顶部的下载量徽章来自 npm 官方下载统计：
 - **最近一周**：动态徽章，实时读取 npm 的 `last-week` 接口，自动更新，无需维护。
 - **总共下载**：静态 SVG（中文 `badges/total.svg`、英文 `badges/en/total.svg`）。npm 没有历史总量接口，需要手动更新；数据记录在仓库根目录的 `downloads-history.csv`，每次新增一行。
 
-更新方法：在 `npm-download-badge` 工具目录下执行 `node bin/npm-dl-badge.mjs dsh-approval-translation --record downloads-history.csv --svg-dir badges --note "手动更新"`，查询 npm、写入记录表并重画中文徽章；再用 `node bin/npm-dl-badge.mjs dsh-approval-translation --from-csv downloads-history.csv --svg-dir badges/en --week-label "last week" --total-label "total downloads"` 重画英文徽章。提交 `downloads-history.csv` 与 `badges/` 即可。只改记录表不重画 SVG，徽章数字不会变化。
+更新方法：在**本仓库根目录**执行以下两条命令（工具路径按本机实际位置替换），查询 npm、写入仓库自己的 `downloads-history.csv` 并重画中英文徽章：
+
+```bash
+node <npm-download-badge 工具目录>/bin/npm-dl-badge.mjs dsh-approval-translation --record downloads-history.csv --svg-dir badges --note "手动更新"
+node <npm-download-badge 工具目录>/bin/npm-dl-badge.mjs dsh-approval-translation --from-csv downloads-history.csv --svg-dir badges/en --week-label "last week" --total-label "total downloads"
+```
+
+命令中的 `--record`、`--from-csv`、`--svg-dir` 均相对于当前目录（即本仓库根目录）；不要先 `cd` 到工具目录再执行，否则会写到工具自己的记录表与徽章。工具还会额外生成 `week.svg`（以及 `badges/en/week.svg`）；本仓库只用两枚 `total.svg`，这两个文件已在 `.gitignore` 中忽略，可删除或保留为未跟踪文件，不要提交。完成后提交本仓库的 `downloads-history.csv`、`badges/total.svg` 与 `badges/en/total.svg`。只改记录表不重画 SVG，徽章数字不会变化。
 
 `badges/` 不进入 npm 包（`package.json` 的 `files` 不包含它，CI 也会拒绝包含 `badges/` 的包），只在 GitHub 仓库中供 README 引用。

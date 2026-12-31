@@ -108,6 +108,13 @@ The download badges at the top of the README come from npm's official download s
 - **Last week**: a dynamic badge that reads npm's `last-week` endpoint in real time; it updates automatically and needs no maintenance.
 - **Total downloads**: static SVGs (`badges/total.svg` for Chinese, `badges/en/total.svg` for English). npm has no all-time total endpoint, so this is updated manually; the data is recorded in `downloads-history.csv` at the repository root, one row per update.
 
-To update: from the `npm-download-badge` tool directory run `node bin/npm-dl-badge.mjs dsh-approval-translation --record downloads-history.csv --svg-dir badges --note "manual update"` to query npm, write the ledger and redraw the Chinese badge; then run `node bin/npm-dl-badge.mjs dsh-approval-translation --from-csv downloads-history.csv --svg-dir badges/en --week-label "last week" --total-label "total downloads"` to redraw the English badge. Commit `downloads-history.csv` and `badges/`. Editing the ledger without redrawing the SVGs leaves the badge numbers unchanged.
+To update: run these two commands from the **repository root** (replace the tool path with its actual location on your machine) to query npm, write this repository's `downloads-history.csv`, and redraw both badges:
+
+```bash
+node <npm-download-badge tool directory>/bin/npm-dl-badge.mjs dsh-approval-translation --record downloads-history.csv --svg-dir badges --note "manual update"
+node <npm-download-badge tool directory>/bin/npm-dl-badge.mjs dsh-approval-translation --from-csv downloads-history.csv --svg-dir badges/en --week-label "last week" --total-label "total downloads"
+```
+
+`--record`, `--from-csv` and `--svg-dir` resolve relative to the current directory (the repository root). Do not `cd` into the tool directory first: the commands would write to the tool's own ledger and badges instead. The tool also generates `week.svg` (and `badges/en/week.svg`); this repository only uses the two `total.svg` files, and both generated week badges are ignored by `.gitignore` — delete them or leave them untracked, but do not commit them. Then commit this repository's `downloads-history.csv`, `badges/total.svg` and `badges/en/total.svg`. Editing the ledger without redrawing the SVGs leaves the badge numbers unchanged.
 
 `badges/` is not included in the npm package (`package.json`'s `files` does not list it, and CI rejects packages containing `badges/`); it only exists in the GitHub repository for the README.

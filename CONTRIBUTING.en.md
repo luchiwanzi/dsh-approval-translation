@@ -39,7 +39,7 @@ Search existing issues or Discussions before filing a new one. When opening an i
 
 **Do not post any of the following:** real approval reasons, command details, personal paths, tokens, private keys, full conversations or raw logs. Approval reasons may contain private paths and commands; redact them before posting screenshots.
 
-**Not sure how to write all this?** Let AI check and publish locally. Copy the prompts below into an AI, replace the angle-bracket placeholders, and send it.
+**Not sure how to write all this?** Let AI organize and draft it locally. Copy the prompts below into an AI, replace the angle-bracket placeholders, and send it.
 
 Draft an issue:
 
