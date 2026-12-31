@@ -1,7 +1,7 @@
 {
   "name": "dsh-approval-translation",
   "description": "Unofficial DeepSeek Harness plugin that translates approval reasons on demand in approval cards. Supports DSH 0.3.x and 0.4.x and requires the official reasoning translation component.",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -46,8 +46,8 @@
     }
   },
   "dependencies": {
-    "dsh-approval-translation-card": "1.1.2",
-    "dsh-approval-translation-ui": "1.1.2"
+    "dsh-approval-translation-card": "1.1.3",
+    "dsh-approval-translation-ui": "1.1.3"
   },
   "bundledDependencies": [
     "dsh-approval-translation-card",

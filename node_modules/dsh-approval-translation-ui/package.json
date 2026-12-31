@@ -1,7 +1,7 @@
 {
   "name": "dsh-approval-translation-ui",
   "description": "Approval-reason translation control for approval cards.",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
